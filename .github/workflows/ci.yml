@@ -1,0 +1,54 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    name: test (node ${{ matrix.node }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: "${{ matrix.node }}" }
+      - run: node --test
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24 }
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm run coverage
+      - name: README pictures match the code
+        run: node scripts/samples.js && git diff --exit-code docs/images
+  live:
+    name: the action answers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - id: ask
+        uses: ./
+        with: { card: dist/muhurat.svg }
+      - id: frozen
+        continue-on-error: true
+        uses: ./
+        with: { mode: block, freeze: 2026-01-01..2099-12-31 }
+      - env:
+          OK: ${{ steps.ask.outputs.ok }}
+          FROZEN: ${{ steps.frozen.outcome }}
+        run: test -s dist/muhurat.svg && [[ "$OK" == true || "$OK" == false ]] && [ "$FROZEN" = failure ]
