@@ -1,0 +1,27 @@
+name: Muhurat card
+on:
+  schedule:
+    - cron: "35 18 * * *" # just after midnight in India
+  workflow_dispatch:
+
+permissions:
+  contents: write # to push the card to the "muhurat" branch
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: karthikrshet/muhurat@v1
+        with:
+          city: Bengaluru
+          card: dist/muhurat.svg
+      - name: Publish to the muhurat branch
+        env:
+          TOKEN: ${{ github.token }}
+          REMOTE: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          cd dist
+          git init -q -b muhurat
+          git add .
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Turn the page"
+          git -c credential.helper='!f() { echo username=x-access-token; echo "password=$TOKEN"; }; f' push -qf "$REMOTE" muhurat

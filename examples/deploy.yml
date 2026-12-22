@@ -1,0 +1,26 @@
+name: Deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      urgent:
+        description: Hotfix. Deploy whatever the hour.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: karthikrshet/muhurat@v1
+        with:
+          city: Bengaluru
+          avoid: rahu, friday-evening, weekend
+          freeze: 2026-12-24..2027-01-02
+          mode: block
+          urgent: ${{ inputs.urgent || 'false' }}
+      - run: echo "Your deploy steps go here"
