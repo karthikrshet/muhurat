@@ -38,7 +38,7 @@ export function card(date, place) {
     + `<text x="${left}" y="56" font-size="25" font-weight="800">${headline}</text>`
     + `<text x="${left}" y="80" class="s" style="font-size:14px">${escapeXml(place.name)}${friday ? '. And it is Friday, so not after 16:00 either.' : ''}</text>`
     + (day ? `<clipPath id="c"><rect x="${left}" y="104" width="${width}" height="34" rx="8"/></clipPath><g clip-path="url(#c)"><rect x="${left}" y="104" width="${width}" height="34" fill="#cfe8c9"/>`
-      + `${block(day.gulika, '#e9d9a6')}${block(day.yamaganda, '#f2b56b')}${day.abhijit ? block(day.abhijit, '#3f9b52') : ''}${block(day.rahu, '#c3202b')}</g>`
+      + `${day.abhijit ? '' : block(day.gulika, '#e9d9a6')}${block(day.yamaganda, '#f2b56b')}${day.abhijit ? block(day.abhijit, '#3f9b52') : ''}${block(day.rahu, '#c3202b')}</g>`
       + `<text x="${left}" y="156" class="s">sunrise ${clock(day.sunrise)}</text><text x="${left + width}" y="156" class="s" text-anchor="end">sunset ${clock(day.sunset)}</text>`
       + key(left, '#c3202b', 'Rahu Kaal', day.rahu) + key(left + 145, '#f2b56b', 'Yamaganda', day.yamaganda)
       + (day.abhijit ? key(left + 290, '#3f9b52', 'Abhijit, the best', day.abhijit) : key(left + 290, '#e9d9a6', 'Gulika Kaal', day.gulika)) : '')
