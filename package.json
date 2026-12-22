@@ -1,0 +1,45 @@
+{
+  "name": "muhurat",
+  "version": "1.0.0",
+  "description": "Is it a good time to deploy? Rahu Kaal, Friday evenings and freeze dates, checked before you ship.",
+  "type": "module",
+  "bin": {
+    "muhurat": "src/cli.js"
+  },
+  "exports": "./src/index.js",
+  "files": [
+    "src",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "test": "node --test",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-lines=90",
+    "typecheck": "tsc -p ."
+  },
+  "keywords": [
+    "deploy",
+    "github-action",
+    "rahu-kaal",
+    "muhurat",
+    "panchang",
+    "deployment",
+    "deploy-freeze",
+    "devops",
+    "ci",
+    "india"
+  ],
+  "author": "Karthik Rajesh Shet (https://github.com/karthikrshet)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/karthikrshet/muhurat.git"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "typescript": "^5.9.3"
+  }
+}
