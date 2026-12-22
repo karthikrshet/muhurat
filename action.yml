@@ -1,0 +1,35 @@
+name: muhurat deploy check
+description: Is it a good time to deploy? Checks Rahu Kaal for your city, Friday evenings, weekends and freeze dates before you ship.
+author: Karthik Rajesh Shet
+branding:
+  icon: sunrise
+  color: red
+inputs:
+  city:
+    description: A city name, or latitude,longitude,Time/Zone.
+    default: Bengaluru
+  avoid:
+    description: "Rules to follow: rahu, yamaganda, gulika, friday-evening, weekend, night (outside 09:00 to 18:00)."
+    default: rahu, friday-evening
+  freeze:
+    description: Dates when nothing ships, such as 2026-12-24..2027-01-02, 2027-01-14.
+    default: ""
+  mode:
+    description: warn adds a note and carries on. block fails the job.
+    default: warn
+  urgent:
+    description: Set to true to go ahead whatever the hour, for example for a hotfix.
+    default: "false"
+  card:
+    description: Optional. Also draw today's calendar page to this .svg file.
+    default: ""
+outputs:
+  ok:
+    description: true when it is a good time.
+  next:
+    description: The next good time in UTC, or empty when there is none within 45 days.
+  message:
+    description: The answer in words.
+runs:
+  using: node24
+  main: src/action.js
